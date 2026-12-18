@@ -1,0 +1,19 @@
+% acronyms.tex -- YOUR acronyms. Template updates never overwrite this file.
+% Acronyms: \newacronym[user1={<explanation>}]{<label>}{<short>}{<long>}
+% The user1 explanation is optional; the list shows: short | long, explanation.
+% Use in the text: \ac{dt} (first use in a chapter: "digital twin (DT)",
+% then "DT"), \acp{dt} plural, \acl{dt} / \acs{dt} to force the long /
+% short form. (\gls{dt}, \glspl{dt}, \acrlong{dt}, \acrshort{dt} do the same.)
+% Only acronyms that are used somewhere appear in the list.
+%
+% Referring to another acronym inside an entry: use \glsentryshort{dt},
+% never \ac or \gls. It prints the plain short form, so the first use of
+% \ac{dts} reads "digital twin system (DTS)" without a nested link, and the
+% list doesn't use up the first use of DT in your text.
+% Define the referenced acronym first.
+% Labels: letters and digits only (no *, _, ~, ^).
+\newacronym{cps}{CPS}{cyber-physical system}
+\newacronym{dt}{DT}{digital twin}
+\newacronym[user1={a \glsentryshort{dt} together with its physical counterpart}]
+  {dts}{DTS}{digital twin system}
+\newacronym{rq}{RQ}{research question}
