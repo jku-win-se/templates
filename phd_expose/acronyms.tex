@@ -6,11 +6,14 @@
 % short form. (\gls{dt}, \glspl{dt}, \acrlong{dt}, \acrshort{dt} do the same.)
 % Only acronyms that are used somewhere appear in the list.
 %
-% Referring to another acronym inside an entry: use \glsentryshort{dt},
-% never \ac or \gls. It prints the plain short form, so the first use of
-% \ac{dts} reads "digital twin system (DTS)" without a nested link, and the
-% list doesn't use up the first use of DT in your text.
-% Define the referenced acronym first.
+% References inside an entry -- never \ac, \gls or \glstext in the long
+% form (the last argument), and never \ac or \gls anywhere in an entry:
+%  - another acronym: \glsentryshort{dt} / \glsentryshortpl{dt} (plain text;
+%    in the acronym list and the glossary it is printed in full, "long (SHORT)");
+%  - a glossary term in the long form: \glsentrytext{model} (plain text);
+%  - a glossary term in the explanation (user1): \glstext{model}, which links
+%    to the glossary without using up the term's first use in the text.
+% The order of the definitions does not matter.
 % Labels: letters and digits only (no *, _, ~, ^).
 \newacronym{cps}{CPS}{cyber-physical system}
 \newacronym{dt}{DT}{digital twin}
