@@ -8,8 +8,10 @@
 % ---------------------------------------------------------------------------
 % Language and fonts
 % ---------------------------------------------------------------------------
-% The last language given is the main language of the document.
-\RequirePackage[ngerman,american]{babel}
+% Main language. Add others only where the text needs them: for each one,
+% glossaries' sorting (datatool) needs a language module, and only English
+% has one.
+\RequirePackage[american]{babel}
 \RequirePackage[T1]{fontenc}
 % Math in Latin Modern, text in TeX Gyre Heros (a Helvetica clone).
 % Heros has real italic and bold-italic shapes, so \emph and \textit work in
@@ -63,12 +65,17 @@
   doi=true, isbn=false, eprint=false,
 ]{biblatex}
 % Zotero exports a URL for most articles; print it only when there is no DOI.
+% Zotero's "Extra" field arrives as `note'; it holds internal remarks, so it
+% is never printed. For a remark of your own, use the `addendum' field.
 \DeclareSourcemap{
   \maps[datatype=bibtex]{
     \map[overwrite]{
       \step[fieldsource=doi, final]
       \step[fieldset=url, null]
       \step[fieldset=urldate, null]
+    }
+    \map[overwrite]{
+      \step[fieldset=note, null]
     }
   }
 }
