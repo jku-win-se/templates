@@ -1,48 +1,51 @@
 % main.tex -- TEMPLATE file: replaced on template updates, don't edit.
 % Your settings: config.tex; your chapter list: chapters.tex.
 \documentclass[
-  paper=a4,
-  fontsize=12pt,
-  oneside,
-  open=any,
-  chapterprefix=true,
-  listof=totoc,
-  numbers=noenddot,
-  headsepline,
-  parskip=half,        % space between paragraphs instead of an indent
+  paper=a4,            % A4 paper
+  fontsize=12pt,       % body text size
+  oneside,             % one-sided layout (same margins on every page)
+  open=any,            % chapters start on the next page, not only on right-hand pages
+  chapterprefix=true,  % "Chapter 1" line above each chapter title
+  listof=totoc,        % lists of figures/tables appear in the table of contents
+  numbers=noenddot,    % "1.2" instead of "1.2." in section numbers
+  headsepline,         % thin line below the (empty) page header
+  parskip=half,        % half a line between paragraphs instead of an indent
 ]{scrbook}
 
 \usepackage[
-  left=35mm, right=20mm, top=35mm, bottom=50mm,
+  left=35mm, right=20mm, top=35mm, bottom=50mm, % page margins; wide left margin for binding
   headheight=1.5\baselineskip, % must be >= line stretch x \baselineskip
   marginparwidth=27mm, marginparsep=4mm, % todo notes in the wide left margin
 ]{geometry}
-\usepackage{expose}
+\usepackage{expose}    % all packages and their settings
 
-\setstretch{1.3}
+\setstretch{1.3}       % line spacing 1.3
 % scrlayer-scrpage needs head and foot at least one (stretched) line high.
 \setlength{\footheight}{\headheight}
 \reversemarginpar   % margin notes go into the (wider) left margin
 
 \input{config}   % your settings
 
+% PDF properties (shown in the PDF viewer's document information)
 \hypersetup{
   pdftitle      = {\thtitle},
   pdfauthor     = {\name},
   pdfsubject    = {PhD expos\'e},
-  pdfpagelayout = OneColumn,
+  pdfpagelayout = OneColumn, % continuous single pages
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Some useful macros for section,   %%%
 %%% figure, and table referencing...  %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \citechap{introduction} -> "Chapter 1" for \label{chap:introduction}, etc.
 \newcommand{\citechap}[1]{Chapter~\ref{chap:#1}}
 \newcommand{\citesec}[1]{Section~\ref{sec:#1}}
 \newcommand{\citefig}[1]{Fig.~\ref{fig:#1}}
 \newcommand{\citealgo}[1]{Listing~\ref{algo:#1}}
 \newcommand{\citelisting}[1]{Listing~\ref{lst:#1}}
 \newcommand{\citetable}[1]{Table~\ref{tab:#1}}
+% Latin phrases in italics: \etal -> "et al.", \ie -> "i.e."
 \newcommand{\latinphrase}[1]{\textit{#1}}
 \newcommand{\etal}{\latinphrase{et~al.}\xspace}
 \newcommand{\ie}{\latinphrase{i.e.}\xspace}
@@ -50,17 +53,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Colors and review comments        %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Extra colors for your own use (e.g. code listings).
 \definecolor{dkgreen}{rgb}{0,0.6,0}
 \definecolor{mauve}{rgb}{0.1,0.7,0.2}
 \definecolor{bg}{rgb}{0.95,0.95,0.9}
 
+% Review remarks in the text: \note{...} purple, \commnt{...} green.
+% Remove them before handing in; \todo{...} (todonotes) puts notes in the margin.
 \newcommand{\note}[1]{\textbf{\textcolor{purple}{#1}}}
 \newcommand{\commnt}[1]{\textbf{\textcolor{dkgreen}{#1}}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%  Header / Footer configuration   %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\clearpairofpagestyles
+\clearpairofpagestyles                     % start with empty header and footer
 \setkomafont{pageheadfoot}{\normalfont\itshape}% the font has no slanted shape
 \ofoot*{\pagemark}   % page number bottom right, also on chapter pages
 \pagestyle{scrheadings}
@@ -71,7 +77,7 @@
 % Entries live in acronyms.tex and glossary.tex. The lists are sorted by
 % LaTeX itself (\makenoidxglossaries), so no extra tool has to run, on
 % Overleaf or locally. Only entries used with \ac{...} or \gls{...} are listed.
-\setacronymstyle{long-short}
+\setacronymstyle{long-short} % first use "long form (SHORT)", then "SHORT"
 % Spell out each acronym again at its first use in every chapter.
 \AddToHook{cmd/chapter/before}{\glsresetall[\acronymtype]}
 \makenoidxglossaries
@@ -83,10 +89,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Cover page                       %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\input{coversheet}
+\input{coversheet} % JKU cover sheet layout, see coversheet.tex
 
 \frontmatter  % roman page numbers
 \input{abstract}
+% Acronym list: short | long form, explanation; no page numbers
 \printnoidxglossary[type=\acronymtype, title=Acronyms, style=acronyms, nonumberlist]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -98,12 +105,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\backmatter
+\backmatter   % unnumbered chapters for glossary and references
 % No page lists: terms that refer to each other would list the glossary's
 % own page, and \glsaddall would list the cover page.
 \printnoidxglossary[type=main, title=Glossary, nonumberlist]
 
 % biblatex setup: expose.sty; .bib files: config.tex.
-\printbibliography[heading=bibintoc, title=References]
+\printbibliography[heading=bibintoc, title=References] % listed in the table of contents
 
 \end{document}

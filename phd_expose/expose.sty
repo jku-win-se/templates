@@ -12,57 +12,59 @@
 % glossaries' sorting (datatool) needs a language module, and only English
 % has one.
 \RequirePackage[american]{babel}
-\RequirePackage[T1]{fontenc}
+\RequirePackage[T1]{fontenc}        % font encoding with accented letters (hyphenation, copy & paste)
 % Math in Latin Modern, text in TeX Gyre Heros (a Helvetica clone).
 % Heros has real italic and bold-italic shapes, so \emph and \textit work in
 % the sans-serif body text without font substitution (Latin Modern Sans only
 % has an oblique shape at 12pt).
 \RequirePackage{lmodern}
 \RequirePackage{tgheros}
-\renewcommand{\familydefault}{\sfdefault}
-\RequirePackage{microtype}
+\renewcommand{\familydefault}{\sfdefault} % sans-serif body text
+\RequirePackage{microtype}          % finer spacing and fewer hyphenations
 
 % ---------------------------------------------------------------------------
 % General packages (each loaded once)
 % ---------------------------------------------------------------------------
 \RequirePackage{scrhack}            % lets float, listings, ... cooperate with KOMA-Script
-\RequirePackage[dvipsnames,table]{xcolor}
-\RequirePackage{graphicx}
-\RequirePackage{amsmath}
-\RequirePackage{amssymb}
-\RequirePackage{setspace}
-\RequirePackage{xspace}
-\RequirePackage{array}
-\RequirePackage{booktabs}
-\RequirePackage{multirow}
-\RequirePackage{bigstrut}
-\RequirePackage{float}
-\RequirePackage{rotating}
-\RequirePackage{wrapfig}
-\RequirePackage{caption}
-\RequirePackage{subcaption}
-\RequirePackage{enumitem}
-\RequirePackage{verbatim}
-\RequirePackage{pifont}
-\RequirePackage{lastpage}
-\RequirePackage{lipsum}
-\RequirePackage{todonotes}
+\RequirePackage[dvipsnames,table]{xcolor} % named colors; colored table cells
+\RequirePackage{graphicx}           % \includegraphics
+\RequirePackage{amsmath}            % math environments
+\RequirePackage{amssymb}            % math symbols
+\RequirePackage{setspace}           % line spacing (\setstretch in main.tex)
+\RequirePackage{xspace}             % correct space after macros such as \etal
+\RequirePackage{array}              % extended table column types
+\RequirePackage{booktabs}           % \toprule, \midrule, \bottomrule
+\RequirePackage{multirow}           % cells spanning several rows
+\RequirePackage{bigstrut}           % extra space around table rules
+\RequirePackage{float}              % [H] placement of floats
+\RequirePackage{rotating}           % sideways tables and figures
+\RequirePackage{wrapfig}            % figures with text flowing around them
+\RequirePackage{caption}            % caption layout
+\RequirePackage{subcaption}         % sub-figures and sub-tables
+\RequirePackage{enumitem}           % list layout, e.g. [label=RQ\arabic*]
+\RequirePackage{verbatim}           % comment environment
+\RequirePackage{pifont}             % symbols such as \ding{51} (check mark)
+\RequirePackage{lastpage}           % total page count (\pageref{LastPage})
+\RequirePackage{lipsum}             % placeholder text (\lipsum)
+\RequirePackage{todonotes}          % \todo{...} notes in the margin
 
 % ---------------------------------------------------------------------------
-% Header and footer (KOMA-Script)
+% Header and footer (KOMA-Script; configured in main.tex)
 % ---------------------------------------------------------------------------
 \RequirePackage{scrlayer-scrpage}
 
 % ---------------------------------------------------------------------------
 % Bibliography: biblatex with biber (Overleaf runs biber automatically).
-% Add the .bib files in main.tex with \addbibresource{...}.
+% Add the .bib files in config.tex with \addbibresource{...}.
 % ---------------------------------------------------------------------------
 \RequirePackage{csquotes}           % language-aware quotation marks for biblatex
 \RequirePackage[
-  backend=biber,
-  style=alphabetic,                 % labels like [Tur37], as before
+  backend=biber,                    % biber handles Unicode and sorting
+  style=alphabetic,                 % labels like [Tur37]; for APA 7 author-year
+                                    % citations: style=apa (biblatex-apa), and
+                                    % drop maxbibnames, which APA sets itself
   maxbibnames=99,                   % list all authors in the bibliography
-  doi=true, isbn=false, eprint=false,
+  doi=true, isbn=false, eprint=false, % print DOIs; no ISBNs or eprint IDs
 ]{biblatex}
 % Zotero exports a URL for most articles; print it only when there is no DOI.
 % Zotero's "Extra" field arrives as `note'; it holds internal remarks, so it
@@ -83,7 +85,10 @@
 % ---------------------------------------------------------------------------
 % Cross references and glossaries -- keep these last, in this order.
 % ---------------------------------------------------------------------------
-\RequirePackage{hyperref}            % loads url
+\RequirePackage{hyperref}            % clickable references and links; loads url
+% Glossaries: acronym list (acronym), lists in the table of contents (toc),
+% no dot after descriptions (nopostdot), no gaps between letter groups
+% (nogroupskip), short commands \ac, \acp, \acs, \acl (shortcuts).
 \RequirePackage[acronym,toc,nopostdot,nogroupskip,shortcuts]{glossaries}
 % List style for acronyms: short form | long form, followed by the optional
 % explanation from the entry's user1 field.
@@ -95,6 +100,6 @@
     \ifglshasfield{useri}{##1}{, \glsentryuseri{##1}}{}%
     \tabularnewline}%
 }
-\setlength{\glsdescwidth}{0.8\linewidth}
+\setlength{\glsdescwidth}{0.8\linewidth} % width of the long-form column
 
 \endinput

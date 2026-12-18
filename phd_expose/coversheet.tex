@@ -1,6 +1,11 @@
-%% JKU cover sheet, after Andreas Neubauer (May 2016).
+%% coversheet.tex -- JKU cover sheet, after Andreas Neubauer (May 2016).
 %% TEMPLATE file: replaced on template updates, don't edit.
 %% The entries come from config.tex.
+%%
+%% JKU-specific: the layout follows the JKU cover sheet for theses (logo top
+%% right, info column on the right, title and degree on the left, JKU address
+%% bottom right). It is not a general layout; other universities need their
+%% own cover sheet.
 %%
 %% The cover gets its own page geometry, so nothing here changes the page
 %% layout of the rest of the document. The text area below is the 16.7 cm
@@ -11,8 +16,10 @@
 \sffamily
 \setlength{\unitlength}{1cm}%
 \begin{picture}(0,0)% zero size: the drawing never overfills a line
+% JKU logo, top right
 \put(11.5,-2.5){\includegraphics[width=5.2cm]{figures/cover/jku_en}}
 
+% Info column: author, institute, supervisors, date of submission
 \put(12.9,-4.2){\begin{minipage}[t]{3.9cm}\footnotesize\raggedright
  Submitted by\\
 {\bfseries\name}\par\vspace{4mm}
@@ -34,12 +41,15 @@ Altenberger Straße 69\\
 www.jku.at
 \end{minipage}}
 
+% Title, anchored at its last line
 \put(0,-12.2){\begin{minipage}[b]{12cm}%
   \raggedright\fontsize{29.86pt}{36pt}\selectfont\bfseries\thtitle
 \end{minipage}}
 
+% JKU arrow graphic below the title
 \put(0,-17.2){\includegraphics[width=4.4cm]{figures/cover/arr}}
 
+% Type of work, degree and doctoral program
 \put(0,-18.3){\begin{minipage}[t]{12cm}
 {\large Exposé of the Dissertation}\par\vspace{2mm}
 to obtain the academic degree of\par\vspace{3mm}
