@@ -40,10 +40,9 @@ Each file belongs either to the template or to you. Edit only yours; replace the
 ```sh
 # in a clone of this repo, after each template change
 git subtree split --prefix=phd_expose -b expose-flat
-# in the clone of your Overleaf project
-git remote add template <path or URL of that clone>   # once
-git fetch template expose-flat
-git checkout template/expose-flat -- main.tex expose.sty coversheet.tex figures/cover
+# in your exposé repo (no remote for the template, so nothing can be pushed there)
+git fetch <path or URL of that clone> expose-flat
+git checkout FETCH_HEAD -- main.tex expose.sty coversheet.tex figures/cover
 git commit -m "Update template" && git push
 ```
 
