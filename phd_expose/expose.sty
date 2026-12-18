@@ -101,5 +101,19 @@
     \tabularnewline}%
 }
 \setlength{\glsdescwidth}{0.8\linewidth} % width of the long-form column
+% Page lists: leave out locations recorded with format=glsignore (as by
+% \glsaddall[format=glsignore]) together with their separator, so no stray
+% comma remains. Replaces glossaries' list handler for \makenoidxglossaries.
+\newif\ifexpose@ignoredloc
+\newcommand*{\expose@checkloc}[4]{%
+  \ifstrequal{#3}{glsignore}{\global\expose@ignoredloctrue}{\global\expose@ignoredlocfalse}}
+\renewcommand*{\glsnoidxloclisthandler}[1]{%
+  \ifdefstring{\@gls@noidxloclist@prev}{#1}{}{%
+    \begingroup\let\glsnoidxdisplayloc\expose@checkloc#1\endgroup
+    \ifexpose@ignoredloc\else
+      \@gls@noidxloclist@sep#1%
+      \def\@gls@noidxloclist@sep{\delimN}%
+    \fi
+    \def\@gls@noidxloclist@prev{#1}}}
 
 \endinput

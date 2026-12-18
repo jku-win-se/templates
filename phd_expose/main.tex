@@ -83,6 +83,11 @@
 \makenoidxglossaries
 \input{acronyms}
 \input{glossary}
+% Page lists point to the chapters only: uses on the cover, in the abstract
+% and in the glossary's own descriptions are not recorded.
+\makeatletter
+\renewcommand*{\glswriteentry}[2]{\if@mainmatter#2\fi}
+\makeatother
 
 \begin{document}
 
@@ -106,9 +111,8 @@
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter   % unnumbered chapters for glossary and references
-% No page lists: terms that refer to each other would list the glossary's
-% own page, and \glsaddall would list the cover page.
-\printnoidxglossary[type=main, title=Glossary, nonumberlist]
+% Glossary with page lists (chapter pages only, see above)
+\printnoidxglossary[type=main, title=Glossary]
 
 % biblatex setup: expose.sty; .bib files: config.tex.
 \printbibliography[heading=bibintoc, title=References] % listed in the table of contents
