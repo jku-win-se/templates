@@ -99,7 +99,9 @@
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter
-\printnoidxglossary[type=main, title=Glossary]
+% No page lists: terms that refer to each other would list the glossary's
+% own page, and \glsaddall would list the cover page.
+\printnoidxglossary[type=main, title=Glossary, nonumberlist]
 
 % biblatex setup: expose.sty; .bib files: config.tex.
 \printbibliography[heading=bibintoc, title=References]
