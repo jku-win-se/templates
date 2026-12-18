@@ -91,7 +91,8 @@
 % (nogroupskip), short commands \ac, \acp, \acs, \acl (shortcuts).
 \RequirePackage[acronym,toc,nopostdot,nogroupskip,shortcuts]{glossaries}
 % \acronymslong: inside a group, every acronym command prints the long form
-% (\ac, \acp, \acs, \acl, \gls, \glsentryshort, and the capitalized forms).
+% (\ac, \acp, \acs, \acl, \gls, \glsentryshort, \glsentryshortpl, and the
+% capitalized forms).
 % Used for the explanations in the acronym list and for the glossary.
 % The display format is set locally (\defglsentryfmt would set it globally
 % and change the acronyms in the text as well).
@@ -102,7 +103,8 @@
       {\glscapscase{\glsentrylong{\glslabel}}{\Glsentrylong{\glslabel}}{\MakeUppercase{\glsentrylong{\glslabel}}}}}%
   \let\acrshort\acrlong \let\Acrshort\Acrlong \let\acrshortpl\acrlongpl \let\Acrshortpl\Acrlongpl
   \let\acs\acl \let\Acs\Acl \let\acsp\aclp \let\Acsp\Aclp
-  \let\glsentryshort\glsentrylong \let\Glsentryshort\Glsentrylong}
+  \let\glsentryshort\glsentrylong \let\Glsentryshort\Glsentrylong
+  \let\glsentryshortpl\glsentrylongpl \let\Glsentryshortpl\Glsentrylongpl}
 % List style for acronyms: short form | long form, followed by the optional
 % explanation from the entry's user1 field (acronyms in it in long form).
 \newglossarystyle{acronyms}{%
