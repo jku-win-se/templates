@@ -76,6 +76,17 @@
 % Cross references and glossaries -- keep these last, in this order.
 % ---------------------------------------------------------------------------
 \RequirePackage{hyperref}            % loads url
-\RequirePackage[acronym,toc,nopostdot]{glossaries}
+\RequirePackage[acronym,toc,nopostdot,nogroupskip,shortcuts]{glossaries}
+% List style for acronyms: short form | long form, followed by the optional
+% explanation from the entry's user1 field.
+\newglossarystyle{acronyms}{%
+  \setglossarystyle{long}%
+  \renewcommand*{\glossentry}[2]{%
+    \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} &
+    \glsentrylong{##1}%
+    \ifglshasfield{useri}{##1}{, \glsentryuseri{##1}}{}%
+    \tabularnewline}%
+}
+\setlength{\glsdescwidth}{0.8\linewidth}
 
 \endinput

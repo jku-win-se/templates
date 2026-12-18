@@ -81,8 +81,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Entries live in acronyms.tex and glossary.tex. The lists are sorted by
 % LaTeX itself (\makenoidxglossaries), so no extra tool has to run, on
-% Overleaf or locally. Only entries used with \gls{...} are listed.
+% Overleaf or locally. Only entries used with \ac{...} or \gls{...} are listed.
 \setacronymstyle{long-short}
+% Spell out each acronym again at its first use in every chapter.
+\AddToHook{cmd/chapter/before}{\glsresetall[\acronymtype]}
 \makenoidxglossaries
 \input{acronyms}
 \input{glossary}
@@ -96,7 +98,7 @@
 
 \frontmatter  % roman page numbers
 \input{abstract}
-\printnoidxglossary[type=\acronymtype, title=Acronyms, style=long, nonumberlist]
+\printnoidxglossary[type=\acronymtype, title=Acronyms, style=acronyms, nonumberlist]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Content goes here:              %%%%
