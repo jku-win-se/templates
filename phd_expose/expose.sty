@@ -120,13 +120,19 @@
   \let\acs\expose@full \let\Acs\expose@Full \let\acsp\expose@fullpl \let\Acsp\expose@Fullpl
   \let\glsentryshort\expose@full \let\Glsentryshort\expose@Full
   \let\glsentryshortpl\expose@fullpl \let\Glsentryshortpl\expose@Fullpl}
+% Optional key for acronyms: glsterm={<label of a glossary entry>}. In the
+% acronym list, the long form then links to that glossary entry (the
+% entry must appear in the glossary, e.g. via \glsaddall).
+\glsaddkey{glsterm}{}{\glsentryglsterm}{\Glsentryglsterm}{\glsglsterm}{\Glsglsterm}{\GLSglsterm}
 % List style for acronyms: short form | long form, followed by the optional
 % explanation from the entry's user1 field (acronyms in it in long form).
 \newglossarystyle{acronyms}{%
   \setglossarystyle{long}%
   \renewcommand*{\glossentry}[2]{%
     \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} &
-    \glsentrylong{##1}%
+    \ifglshasfield{glsterm}{##1}%
+      {\glshyperlink[\glsentrylong{##1}]{\glsentryglsterm{##1}}}%
+      {\glsentrylong{##1}}%
     \ifglshasfield{useri}{##1}{, {\acronymslong\glsentryuseri{##1}}}{}%
     \tabularnewline}%
 }
