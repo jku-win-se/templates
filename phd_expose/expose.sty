@@ -120,20 +120,34 @@
   \let\acs\expose@full \let\Acs\expose@Full \let\acsp\expose@fullpl \let\Acsp\expose@Fullpl
   \let\glsentryshort\expose@full \let\Glsentryshort\expose@Full
   \let\glsentryshortpl\expose@fullpl \let\Glsentryshortpl\expose@Fullpl}
-% Optional key for acronyms: glsterm={<label of a glossary entry>}. In the
-% acronym list, the long form then links to that glossary entry (the
-% entry must appear in the glossary, e.g. via \glsaddall).
-\glsaddkey{glsterm}{}{\glsentryglsterm}{\Glsentryglsterm}{\glsglsterm}{\Glsglsterm}{\GLSglsterm}
-% List style for acronyms: short form | long form, followed by the optional
-% explanation from the entry's user1 field (acronyms in it in long form).
+% Optional key for acronyms: glossary={<label of a glossary entry>}. In the
+% acronym list, the long form then links to that glossary entry (the entry
+% must appear in the glossary, e.g. via \glsaddall). Acronyms only resolve
+% the abbreviation; explanations belong in the glossary.
+\glsaddkey{glossary}{}{\glsentryglossaryref}{\Glsentryglossaryref}{\glsglossaryref}{\Glsglossaryref}{\GLSglossaryref}
+% Each use of such an acronym in the text (\ac, \acp, ...) also records the
+% page for the linked glossary entry, so its page list includes the pages
+% where the acronym is used (only pages of the main matter, as for its own
+% uses; see \glswriteentry in main.tex).
+\renewcommand*{\glspostlinkhook}{%
+  \if@mainmatter
+    \ifglshasfield{glossary}{\glslabel}%
+      {\glsadd{\glsentryglossaryref{\glslabel}}}{}%
+  \fi}
+% \defacronym{<label>}{<SHORT>}{<long form>}{<options>}: like \newacronym, but
+% with the options at the end, so every line starts with the label. Options:
+% glossary=..., or any \newacronym option; leave the last braces empty if
+% there are none.
+\newcommand*{\defacronym}[4]{\newacronym[#4]{#1}{#2}{#3}}
+% List style for acronyms: short form | long form, the long form linked to
+% the glossary entry if the acronym has one.
 \newglossarystyle{acronyms}{%
   \setglossarystyle{long}%
   \renewcommand*{\glossentry}[2]{%
     \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} &
-    \ifglshasfield{glsterm}{##1}%
-      {\glshyperlink[\glsentrylong{##1}]{\glsentryglsterm{##1}}}%
+    \ifglshasfield{glossary}{##1}%
+      {\glshyperlink[\glsentrylong{##1}]{\glsentryglossaryref{##1}}}%
       {\glsentrylong{##1}}%
-    \ifglshasfield{useri}{##1}{, {\acronymslong\glsentryuseri{##1}}}{}%
     \tabularnewline}%
 }
 \setlength{\glsdescwidth}{0.8\linewidth} % width of the long-form column

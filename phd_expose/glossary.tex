@@ -2,13 +2,19 @@
 % Glossary terms: \newglossaryentry{<label>}{name={...}, description={...}}
 % Use in the text: \gls{model}, \Gls{model} at the start of a sentence,
 % \glspl{model} for the plural.
-% Only terms that are used in the text appear in the glossary; a term that
-% is only used inside another term's description is listed too.
-% Inside a description, \gls{...} links to the other term (\Gls at the start).
+% Every entry appears in the glossary (\glsaddall at the end of this file),
+% also if it is not used in the text, so acronyms can link to it.
+% Inside a description: another term as \glstext{...} (\Glstext at the start
+% of a sentence), an acronym as \glsentryshort{...} (printed in full in the
+% glossary); never \gls or \ac inside an entry.
 % Quotations: \enquote{...}; omissions: [\dots] (not \cdots, which is math).
+\newglossaryentry{digitaltwinsystem}{
+  name        = {digital twin system},
+  description = {A \glsentryshort{dt} together with its physical counterpart.}
+}
 \newglossaryentry{model}{
   name        = {model},
-  description = {A purposeful abstraction of a \gls{system} that is used in
+  description = {A purposeful abstraction of a \glstext{system} that is used in
                  place of the system for a given task.}
 }
 \newglossaryentry{system}{
@@ -18,10 +24,10 @@
 }
 \newglossaryentry{evolution}{
   name        = {evolution},
-  description = {Planned or unplanned change of a \gls{system} over its
+  description = {Planned or unplanned change of a \glstext{system} over its
                  lifetime.}
 }
 
-% To list every term above, also those not used in the text, without adding
-% a page of its own:
-%\glsaddall[format=glsignore]
+% List every term above, also those not used in the text, without adding a
+% page of its own:
+\glsaddall[format=glsignore]

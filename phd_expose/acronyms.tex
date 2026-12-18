@@ -1,26 +1,29 @@
 % acronyms.tex -- YOUR acronyms. Template updates never overwrite this file.
-% Acronyms: \newacronym[user1={<explanation>}]{<label>}{<short>}{<long>}
-% The user1 explanation is optional; the list shows: short | long, explanation.
+%
+% One acronym per line:
+%   \defacronym{<label>}{<SHORT>}{<long form>}{<options>}
+% Option (leave the braces empty if none):
+%   glossary={<label>}  the long form in the acronym list links to this
+%                       glossary entry
+% Acronyms only resolve the abbreviation. Explanations belong in the
+% glossary (glossary.tex); link the acronym to its entry there.
+%
 % Use in the text: \ac{dt} (first use in a chapter: "digital twin (DT)",
-% then "DT"), \acp{dt} plural, \acl{dt} / \acs{dt} to force the long /
-% short form. (\gls{dt}, \glspl{dt}, \acrlong{dt}, \acrshort{dt} do the same.)
+% then "DT"), \acp{dt} plural, \acl{dt} / \acs{dt} to force the long / short
+% form; \Ac{dt}, \Acp{dt} at the start of a sentence ("Digital twin (DT)").
 % Only acronyms that are used somewhere appear in the list.
 %
-% Long form (the last argument): plain text only, no commands. \Ac and \Acp
+% Long form: plain text only, no commands, and in lowercase. \Ac and \Acp
 % capitalize it at the start of a sentence, and with glossaries 5.x that
-% fails ("Missing \endcsname") if it contains commands such as \glsentryshort.
-% Link to a glossary entry: glsterm={<glossary label>}; in the acronym list
-% the long form then links to that entry, e.g.
-%   \newacronym[glsterm={digitaltwinsystem}]{dts}{DTS}{digital twin system}
-% References in the explanation (user1) -- never \ac or \gls there:
-%  - another acronym: \glsentryshort{dt} / \glsentryshortpl{dt} (in the
-%    acronym list it is printed in full, "long (SHORT)");
-%  - a glossary term: \glstext{model}, which links to the glossary without
-%    using up the term's first use in the text.
-% The order of the definitions does not matter.
-% Labels: letters and digits only (no *, _, ~, ^).
-\newacronym{cps}{CPS}{cyber-physical system}
-\newacronym{dt}{DT}{digital twin}
-\newacronym[user1={a \glsentryshort{dt} together with its physical counterpart}]
-  {dts}{DTS}{digital twin system}
-\newacronym{rq}{RQ}{research question}
+% fails ("Missing \endcsname") if it contains commands. APA 7 capitalizes
+% only where there is a specific reason
+% (https://apastyle.apa.org/style-grammar-guidelines/capitalization):
+% only the acronym itself is capitalized.
+% Labels: letters and digits only (no *, _, ~, ^). The order of the lines
+% does not matter; the list is sorted by the short form.
+
+%           label  short  long form                options
+\defacronym{cps} {CPS} {cyber-physical system}  {}
+\defacronym{dt}  {DT}  {digital twin}           {}
+\defacronym{dts} {DTS} {digital twin system}    {glossary={digitaltwinsystem}}
+\defacronym{rq}  {RQ}  {research question}      {}
