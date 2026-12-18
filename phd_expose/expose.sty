@@ -131,17 +131,18 @@
     \tabularnewline}%
 }
 \setlength{\glsdescwidth}{0.8\linewidth} % width of the long-form column
-% Page lists: leave out locations recorded with format=glsignore (as by
-% \glsaddall[format=glsignore]) together with their separator, so no stray
-% comma remains. Replaces glossaries' list handler for \makenoidxglossaries.
-\newif\ifexpose@ignoredloc
-\newcommand*{\expose@checkloc}[4]{%
-  \ifstrequal{#3}{glsignore}{\global\expose@ignoredloctrue}{\global\expose@ignoredlocfalse}}
+% Page lists: leave out locations that print nothing (format=glsignore, as
+% recorded by \glsaddall[format=glsignore]) together with their separator,
+% so no stray comma remains. Each location is set in a box first and only
+% used if it is not empty, which works whatever form glossaries passes it in
+% (4.x passes \glsnoidxdisplayloc{...}, 5.x an already expanded form).
+% Replaces glossaries' list handler for \makenoidxglossaries.
+\newsavebox{\expose@locbox}
 \renewcommand*{\glsnoidxloclisthandler}[1]{%
   \ifdefstring{\@gls@noidxloclist@prev}{#1}{}{%
-    \begingroup\let\glsnoidxdisplayloc\expose@checkloc#1\endgroup
-    \ifexpose@ignoredloc\else
-      \@gls@noidxloclist@sep#1%
+    \sbox{\expose@locbox}{#1}%
+    \ifdim\wd\expose@locbox>\z@
+      \@gls@noidxloclist@sep\usebox{\expose@locbox}%
       \def\@gls@noidxloclist@sep{\delimN}%
     \fi
     \def\@gls@noidxloclist@prev{#1}}}
