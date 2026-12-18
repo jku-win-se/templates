@@ -1,0 +1,59 @@
+%% expose.sty -- package setup for the WIN-SE PhD expose template.
+%% Meant to be loaded by main.tex right after \documentclass{scrbook}.
+%% (Renamed from import.sty, which shadowed the CTAN package `import'.)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{expose}[2026/12/18 WIN-SE PhD expose setup]
+
+% ---------------------------------------------------------------------------
+% Language and fonts
+% ---------------------------------------------------------------------------
+% The last language given is the main language of the document.
+\RequirePackage[ngerman,american]{babel}
+\RequirePackage[T1]{fontenc}
+% Math in Latin Modern, text in TeX Gyre Heros (a Helvetica clone).
+% Heros has real italic and bold-italic shapes, so \emph and \textit work in
+% the sans-serif body text without font substitution (Latin Modern Sans only
+% has an oblique shape at 12pt).
+\RequirePackage{lmodern}
+\RequirePackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{microtype}
+
+% ---------------------------------------------------------------------------
+% General packages (each loaded once)
+% ---------------------------------------------------------------------------
+\RequirePackage{scrhack}            % lets float, listings, ... cooperate with KOMA-Script
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{setspace}
+\RequirePackage{xspace}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{bigstrut}
+\RequirePackage{float}
+\RequirePackage{rotating}
+\RequirePackage{wrapfig}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{verbatim}
+\RequirePackage{pifont}
+\RequirePackage{lastpage}
+\RequirePackage{lipsum}
+\RequirePackage{todonotes}
+
+% ---------------------------------------------------------------------------
+% Header and footer (KOMA-Script)
+% ---------------------------------------------------------------------------
+\RequirePackage{scrlayer-scrpage}
+
+% ---------------------------------------------------------------------------
+% Cross references and glossaries -- keep these last, in this order.
+% ---------------------------------------------------------------------------
+\RequirePackage{hyperref}            % loads url
+\RequirePackage[acronym,toc]{glossaries}
+
+\endinput

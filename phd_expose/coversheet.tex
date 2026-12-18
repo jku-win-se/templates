@@ -1,107 +1,51 @@
-%%Andreas Neubauer, May 2016
-\textwidth 16.7cm
-\textheight 25cm
-\topmargin -2.7cm
-\oddsidemargin 0.25cm
-\parindent 0pt
-\pagestyle{empty}
-%
-% -------- only change entries beginning here ----------------------------
-%
-% choose language of coverpage: german or english
-%\newif\ifeng
-%\engtrue
-%\engfalse
-%
-
-
-%
-% enter the study (Studienrichtung, as stated in your curriculum)
-%
-% e.g. Diplomstudium:
-%\def\study{Lehramt Mathematik}
-%
-% e.g. Masterstudium:
-%\def\study{Industriemathematik}
-%
-% e.g. Doktorratsstudium
-%\def\study{Technische Wissenschaften}
-%\def\study{Naturwissenschaften}
-%
-%
-
-% enter the name of the supervisor and first thesis examiner
-% only for type 0 (Dissertation) you need a second thesis examiner
-% 
-% for the german version you also have to enter the sex (male or female)
-% of the supervisor/examiners
-%
-\newif\ifsupvismale
-\supvismaletrue
-%\supvismalefalse
-%
-\def\secondexaminer{Name of 2. examiner}
-\newif\ifsecexmale
-\secexmaletrue
-%\secexmalefalse
-%
-% enter month year
-% (the month when you brought it to the Prüfungs- und Anerkennungsservice)
-%
-%
-% do not change anything below this line
-% -------------------------------------------------------------------------------
-%
-\def\ifundefined#1{\expandafter\ifx\csname#1\endcsname\relax}
-\DeclareFontShape{OT1}{cmss}{m}{n}
-  {<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88><29.86><35.83>%
-   <42.99><51.59><67><77.38>cmss10}{}
-\DeclareFontShape{OT1}{cmss}{bx}{n}
-  {<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88><29.86><35.83>%
-   <42.99><51.59><67><77.38>cmssbx10}{}
-\makeatletter
-\def\Huge{\@setfontsize\Huge{29.86pt}{36}}
-\makeatother
-%
-\unitlength 1cm
+%% JKU cover sheet, after Andreas Neubauer (May 2016).
+%% The entries come from the CONFIG block in main.tex; don't change this file.
+%%
+%% The cover gets its own page geometry, so nothing here changes the page
+%% layout of the rest of the document. The text area below is the 16.7 cm
+%% wide area the picture coordinates (in cm) refer to.
+\newgeometry{left=27.9mm, right=15.1mm, top=14.3mm, bottom=10mm, nohead, nofoot}
+\pagenumbering{Alph}% unique PDF page anchors for the cover (hyperref)
+\begin{titlepage}
 \sffamily
-\begin{picture}(16.7,0)
+\setlength{\unitlength}{1cm}%
+\begin{picture}(0,0)% zero size: the drawing never overfills a line
 \put(11.5,-2.5){\includegraphics[width=5.2cm]{figures/cover/jku_en}}
 
-\put(12.9,-4.2){\begin{minipage}[t]{3.9cm}\footnotesize%
+\put(12.9,-4.2){\begin{minipage}[t]{3.9cm}\footnotesize\raggedright
  Submitted by\\
-{\bfseries\name}%
-\vskip 4mm%
+{\bfseries\name}\par\vspace{4mm}
 Submitted at\\
-{\bfseries\institute}%
-\vskip 4mm%
+{\bfseries\institute}\par\vspace{4mm}
 Supervisor and\\ First Examiner\\
-{\bfseries\supervisor}%
-\vskip 4mm%
+{\bfseries\supervisor}\par\vspace{4mm}
 Co-Supervisor\\
-{\bfseries\assist}%
-\vskip 4mm%
+{\bfseries\assist}\par\vspace{4mm}
+{\bfseries\submitted}
 \end{minipage}}
-\put(12.9,-25){\begin{minipage}[t]{3.9cm}\footnotesize%
-{\bfseries JOHANNES KEPLER\\
-UNIVERSITY
-LINZ}\\
-Altenbergerstra{\ss}e 69\\
-4040 Linz, \"Osterreich\\
-www.jku.at\\
-DVR 0093696
+
+% Address: anchored at its last line, 25 mm above the bottom edge of the paper
+% (top margin 14.3 mm + 257 mm = 271.3 mm), so it grows upward if edited.
+\put(12.9,-25.7){\begin{minipage}[b]{3.9cm}\footnotesize\raggedright
+{\bfseries JOHANNES KEPLER\\ UNIVERSITY LINZ}\\
+Altenberger Straße 69\\
+4040 Linz, Austria\\
+www.jku.at
 \end{minipage}}
-\put(0,-12.2){\begin{minipage}[b]{12cm}\Huge\bfseries\thtitle\end{minipage}}
+
+\put(0,-12.2){\begin{minipage}[b]{12cm}%
+  \raggedright\fontsize{29.86pt}{36pt}\selectfont\bfseries\thtitle
+\end{minipage}}
+
 \put(0,-17.2){\includegraphics[width=4.4cm]{figures/cover/arr}}
-\put(0,-18.3){\begin{minipage}[t]{12cm}%
-{\large Expose of the Dissertation}%
-\vskip 2mm%
-to obtain the academic degree of%
-\vskip 3mm%
-{\large\degree}
-\vskip 3mm%
-in the Doctoral Program of
-\vskip 3mm%
+
+\put(0,-18.3){\begin{minipage}[t]{12cm}
+{\large Exposé of the Dissertation}\par\vspace{2mm}
+to obtain the academic degree of\par\vspace{3mm}
+{\large\degree}\par\vspace{3mm}
+in the Doctoral Program of\par\vspace{3mm}
 {\large\study}
 \end{minipage}}
 \end{picture}
+\end{titlepage}
+\restoregeometry
