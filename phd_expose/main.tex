@@ -111,8 +111,19 @@
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter   % unnumbered chapters for glossary and references
-% Glossary with page lists (chapter pages only, see above)
+% Glossary with page lists (chapter pages only, see above). Inside it,
+% acronyms always appear in their long form, whichever command is used
+% (\ac, \acp, \acs, \acl, \gls, \glsentryshort, and the capitalized forms).
+\begingroup
+\defglsentryfmt[\acronymtype]{%
+  \glsifplural
+    {\glscapscase{\glsentrylongpl{\glslabel}}{\Glsentrylongpl{\glslabel}}{\MakeUppercase{\glsentrylongpl{\glslabel}}}}
+    {\glscapscase{\glsentrylong{\glslabel}}{\Glsentrylong{\glslabel}}{\MakeUppercase{\glsentrylong{\glslabel}}}}}%
+\let\acrshort\acrlong \let\Acrshort\Acrlong \let\acrshortpl\acrlongpl \let\Acrshortpl\Acrlongpl
+\let\acs\acl \let\Acs\Acl \let\acsp\aclp \let\Acsp\Aclp
+\let\glsentryshort\glsentrylong \let\Glsentryshort\Glsentrylong
 \printnoidxglossary[type=main, title=Glossary]
+\endgroup
 
 % biblatex setup: expose.sty; .bib files: config.tex.
 \printbibliography[heading=bibintoc, title=References] % listed in the table of contents
