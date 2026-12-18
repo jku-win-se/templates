@@ -1,3 +1,5 @@
+% main.tex -- TEMPLATE file: replaced on template updates, don't edit.
+% Your settings: config.tex; your chapter list: chapters.tex.
 \documentclass[
   paper=a4,
   fontsize=12pt,
@@ -16,26 +18,13 @@
   marginparwidth=27mm, marginparsep=4mm, % todo notes in the wide left margin
 ]{geometry}
 \usepackage{expose}
-\addbibresource{references.bib}
 
 \setstretch{1.3}
 % scrlayer-scrpage needs head and foot at least one (stretched) line high.
 \setlength{\footheight}{\headheight}
 \reversemarginpar   % margin notes go into the (wider) left margin
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%% CONFIG HERE %%%%%%%%%%%%%%%%
-%%%%  Cover sheet and PDF metadata   %%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand{\thtitle}{Thesis Title}
-\newcommand{\name}{Name}
-\newcommand{\institute}{Institut für\\ Wirtschaftsinformatik\\ Software Engineering}
-\newcommand{\supervisor}{First Supervisor}
-\newcommand{\assist}{Co-Supervisor}
-% Month and year you hand it in at the Prüfungs- und Anerkennungsservice
-\newcommand{\submitted}{Month Year}
-\newcommand{\degree}{Doktor der Sozialwissenschaften}
-\newcommand{\study}{Sozial- und Wirtschaftswissenschaften}
+\input{config}   % your settings
 
 \hypersetup{
   pdftitle      = {\thtitle},
@@ -92,7 +81,7 @@
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%% Cover page, don't change...     %%%%
+%%%% Cover page                       %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \input{coversheet}
 
@@ -101,15 +90,10 @@
 \printnoidxglossary[type=\acronymtype, title=Acronyms, style=acronyms, nonumberlist]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%% Content goes here:              %%%%
+%%%% Chapters                         %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \mainmatter   % arabic page numbers, numbered chapters
-\input{sections/01_Intro}
-\input{sections/02_SoA}
-\input{sections/03_Novelty}
-\input{sections/04_Plan}
-\input{sections/05_Evaluation}
-%\input{sections/plan}
+\input{chapters} % your chapter list
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Bibliography                    %%%%
@@ -117,10 +101,7 @@
 \backmatter
 \printnoidxglossary[type=main, title=Glossary]
 
-% The bibliography is set up in expose.sty (biblatex, alphabetic style).
-% With Overleaf's Zotero integration, \cite{...} offers your Zotero entries
-% and adds them to a .bib file; add each such file with \addbibresource
-% next to \usepackage{expose} at the top.
+% biblatex setup: expose.sty; .bib files: config.tex.
 \printbibliography[heading=bibintoc, title=References]
 
 \end{document}
