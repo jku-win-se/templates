@@ -6,13 +6,14 @@
 % short form. (\gls{dt}, \glspl{dt}, \acrlong{dt}, \acrshort{dt} do the same.)
 % Only acronyms that are used somewhere appear in the list.
 %
-% References inside an entry -- never \ac, \gls or \glstext in the long
-% form (the last argument), and never \ac or \gls anywhere in an entry:
-%  - another acronym: \glsentryshort{dt} / \glsentryshortpl{dt} (plain text;
-%    in the acronym list and the glossary it is printed in full, "long (SHORT)");
-%  - a glossary term in the long form: \glsentrytext{model} (plain text);
-%  - a glossary term in the explanation (user1): \glstext{model}, which links
-%    to the glossary without using up the term's first use in the text.
+% Long form (the last argument): plain text only, no commands. \Ac and \Acp
+% capitalize it at the start of a sentence, and with glossaries 5.x that
+% fails ("Missing \endcsname") if it contains commands such as \glsentryshort.
+% References in the explanation (user1) -- never \ac or \gls there:
+%  - another acronym: \glsentryshort{dt} / \glsentryshortpl{dt} (in the
+%    acronym list it is printed in full, "long (SHORT)");
+%  - a glossary term: \glstext{model}, which links to the glossary without
+%    using up the term's first use in the text.
 % The order of the definitions does not matter.
 % Labels: letters and digits only (no *, _, ~, ^).
 \newacronym{cps}{CPS}{cyber-physical system}
