@@ -90,21 +90,36 @@
 % no dot after descriptions (nopostdot), no gaps between letter groups
 % (nogroupskip), short commands \ac, \acp, \acs, \acl (shortcuts).
 \RequirePackage[acronym,toc,nopostdot,nogroupskip,shortcuts]{glossaries}
-% \acronymslong: inside a group, every acronym command prints the long form
-% (\ac, \acp, \acs, \acl, \gls, \glsentryshort, \glsentryshortpl, and the
-% capitalized forms).
-% Used for the explanations in the acronym list and for the glossary.
+% \acronymslong: inside a group, acronyms are printed in full,
+% "long form (SHORT)", whichever command is used (\ac, \acp, \acs, \gls,
+% \glsentryshort, \glsentryshortpl, and the capitalized forms). \acl and
+% \glsentrylong keep the long form alone. Used for the explanations in the
+% acronym list and for the glossary.
+\let\expose@glsentryshort\glsentryshort
+\let\expose@glsentryshortpl\glsentryshortpl
+% Full form; acronyms inside the long form itself stay short, so
+% "system of DTS (SoDTS)" does not become "system of digital twin system ...".
+\newcommand*{\expose@shortinside}{%
+  \let\glsentryshort\expose@glsentryshort
+  \let\glsentryshortpl\expose@glsentryshortpl}
+\newcommand*{\expose@full}[1]{{\expose@shortinside\glsentrylong{#1}} (\expose@glsentryshort{#1})}
+\newcommand*{\expose@Full}[1]{{\expose@shortinside\Glsentrylong{#1}} (\expose@glsentryshort{#1})}
+\newcommand*{\expose@fullpl}[1]{{\expose@shortinside\glsentrylongpl{#1}} (\expose@glsentryshortpl{#1})}
+\newcommand*{\expose@Fullpl}[1]{{\expose@shortinside\Glsentrylongpl{#1}} (\expose@glsentryshortpl{#1})}
 % The display format is set locally (\defglsentryfmt would set it globally
 % and change the acronyms in the text as well).
 \newcommand*{\acronymslong}{%
   \csdef{gls@\acronymtype @entryfmt}{%
+    \ifdefempty{\glscustomtext}{% \ac, \gls: full form
     \glsifplural
-      {\glscapscase{\glsentrylongpl{\glslabel}}{\Glsentrylongpl{\glslabel}}{\MakeUppercase{\glsentrylongpl{\glslabel}}}}
-      {\glscapscase{\glsentrylong{\glslabel}}{\Glsentrylong{\glslabel}}{\MakeUppercase{\glsentrylong{\glslabel}}}}}%
-  \let\acrshort\acrlong \let\Acrshort\Acrlong \let\acrshortpl\acrlongpl \let\Acrshortpl\Acrlongpl
-  \let\acs\acl \let\Acs\Acl \let\acsp\aclp \let\Acsp\Aclp
-  \let\glsentryshort\glsentrylong \let\Glsentryshort\Glsentrylong
-  \let\glsentryshortpl\glsentrylongpl \let\Glsentryshortpl\Glsentrylongpl}
+      {\glscapscase{\expose@fullpl{\glslabel}}{\expose@Fullpl{\glslabel}}{\MakeUppercase{\expose@fullpl{\glslabel}}}}
+      {\glscapscase{\expose@full{\glslabel}}{\expose@Full{\glslabel}}{\MakeUppercase{\expose@full{\glslabel}}}}}%
+    {\glscustomtext}}% \acl: its own text (long form only)
+  \let\acrshort\expose@full \let\Acrshort\expose@Full
+  \let\acrshortpl\expose@fullpl \let\Acrshortpl\expose@Fullpl
+  \let\acs\expose@full \let\Acs\expose@Full \let\acsp\expose@fullpl \let\Acsp\expose@Fullpl
+  \let\glsentryshort\expose@full \let\Glsentryshort\expose@Full
+  \let\glsentryshortpl\expose@fullpl \let\Glsentryshortpl\expose@Fullpl}
 % List style for acronyms: short form | long form, followed by the optional
 % explanation from the entry's user1 field (acronyms in it in long form).
 \newglossarystyle{acronyms}{%
