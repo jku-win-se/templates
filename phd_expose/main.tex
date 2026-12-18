@@ -5,7 +5,6 @@
   open=any,
   chapterprefix=true,
   listof=totoc,
-  bibliography=totoc,
   numbers=noenddot,
   headsepline,
   parskip=half,        % space between paragraphs instead of an indent
@@ -17,6 +16,7 @@
   marginparwidth=27mm, marginparsep=4mm, % todo notes in the wide left margin
 ]{geometry}
 \usepackage{expose}
+\addbibresource{references.bib}
 
 \setstretch{1.3}
 % scrlayer-scrpage needs head and foot at least one (stretched) line high.
@@ -43,8 +43,6 @@
   pdfsubject    = {PhD expos\'e},
   pdfpagelayout = OneColumn,
 }
-
-\renewcaptionname{american}{\bibname}{References}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Some useful macros for section,   %%%
@@ -79,12 +77,15 @@
 \pagestyle{scrheadings}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Glossary / acronyms (optional)    %%%
+%%% Acronyms and glossary             %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% To use them, uncomment \makenoidxglossaries here, define entries with
-% \newacronym{dt}{DT}{digital twin}, and add \printnoidxglossaries before
-% the bibliography. No extra tool run is needed.
-%\makenoidxglossaries
+% Entries live in acronyms.tex and glossary.tex. The lists are sorted by
+% LaTeX itself (\makenoidxglossaries), so no extra tool has to run, on
+% Overleaf or locally. Only entries used with \gls{...} are listed.
+\setacronymstyle{long-short}
+\makenoidxglossaries
+\input{acronyms}
+\input{glossary}
 
 \begin{document}
 
@@ -95,6 +96,7 @@
 
 \frontmatter  % roman page numbers
 \input{abstract}
+\printnoidxglossary[type=\acronymtype, title=Acronyms, style=long, nonumberlist]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Content goes here:              %%%%
@@ -111,9 +113,12 @@
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter
-%\bibliographystyle{abbrv}
-%\bibliographystyle{apalike}
-\bibliographystyle{alpha}
-\bibliography{references}
+\printnoidxglossary[type=main, title=Glossary]
+
+% The bibliography is set up in expose.sty (biblatex, alphabetic style).
+% With Overleaf's Zotero integration, \cite{...} offers your Zotero entries
+% and adds them to a .bib file; add each such file with \addbibresource
+% next to \usepackage{expose} at the top.
+\printbibliography[heading=bibintoc, title=References]
 
 \end{document}

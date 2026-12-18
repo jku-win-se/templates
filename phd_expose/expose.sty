@@ -51,9 +51,31 @@
 \RequirePackage{scrlayer-scrpage}
 
 % ---------------------------------------------------------------------------
+% Bibliography: biblatex with biber (Overleaf runs biber automatically).
+% Add the .bib files in main.tex with \addbibresource{...}.
+% ---------------------------------------------------------------------------
+\RequirePackage{csquotes}           % language-aware quotation marks for biblatex
+\RequirePackage[
+  backend=biber,
+  style=alphabetic,                 % labels like [Tur37], as before
+  maxbibnames=99,                   % list all authors in the bibliography
+  doi=true, isbn=false, eprint=false,
+]{biblatex}
+% Zotero exports a URL for most articles; print it only when there is no DOI.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map[overwrite]{
+      \step[fieldsource=doi, final]
+      \step[fieldset=url, null]
+      \step[fieldset=urldate, null]
+    }
+  }
+}
+
+% ---------------------------------------------------------------------------
 % Cross references and glossaries -- keep these last, in this order.
 % ---------------------------------------------------------------------------
 \RequirePackage{hyperref}            % loads url
-\RequirePackage[acronym,toc]{glossaries}
+\RequirePackage[acronym,toc,nopostdot]{glossaries}
 
 \endinput
