@@ -81,6 +81,10 @@
 % Spell out each acronym again at its first use in every chapter.
 \AddToHook{cmd/chapter/before}{\glsresetall[\acronymtype]}
 \makenoidxglossaries
+% Keep commands in entry fields as written (e.g. \glsentryshort{dt}), so they
+% are evaluated where the entry is printed: the order of the definitions does
+% not matter, and the lists can show such references in long form.
+\glsnoexpandfields
 \input{acronyms}
 \input{glossary}
 % Page lists point to the chapters only: uses on the cover, in the abstract
@@ -98,7 +102,8 @@
 
 \frontmatter  % roman page numbers
 \input{abstract}
-% Acronym list: short | long form, explanation; no page numbers
+% Acronym list: short | long form, explanation; no page numbers.
+% Acronyms inside the explanations appear in their long form (see expose.sty).
 \printnoidxglossary[type=\acronymtype, title=Acronyms, style=acronyms, nonumberlist]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -111,17 +116,9 @@
 %%%% Bibliography                    %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter   % unnumbered chapters for glossary and references
-% Glossary with page lists (chapter pages only, see above). Inside it,
-% acronyms always appear in their long form, whichever command is used
-% (\ac, \acp, \acs, \acl, \gls, \glsentryshort, and the capitalized forms).
-\begingroup
-\defglsentryfmt[\acronymtype]{%
-  \glsifplural
-    {\glscapscase{\glsentrylongpl{\glslabel}}{\Glsentrylongpl{\glslabel}}{\MakeUppercase{\glsentrylongpl{\glslabel}}}}
-    {\glscapscase{\glsentrylong{\glslabel}}{\Glsentrylong{\glslabel}}{\MakeUppercase{\glsentrylong{\glslabel}}}}}%
-\let\acrshort\acrlong \let\Acrshort\Acrlong \let\acrshortpl\acrlongpl \let\Acrshortpl\Acrlongpl
-\let\acs\acl \let\Acs\Acl \let\acsp\aclp \let\Acsp\Aclp
-\let\glsentryshort\glsentrylong \let\Glsentryshort\Glsentrylong
+% Glossary with page lists (chapter pages only, see above).
+% Acronyms inside it appear in their long form.
+\begingroup\acronymslong
 \printnoidxglossary[type=main, title=Glossary]
 \endgroup
 
